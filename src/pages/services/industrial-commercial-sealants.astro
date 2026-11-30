@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
+import AreaLinks from '../../components/AreaLinks.astro';
 import * as imgs from '../../data/images';
 ---
 
@@ -13,7 +14,7 @@ import * as imgs from '../../data/images';
     <div class="industrial-banner__strip">
       {[imgs.external[0], imgs.external[5], imgs.internal[6], imgs.external[8]].map(src => (
         <div class="industrial-banner__cell" aria-hidden="true">
-          <img src={src} alt="" loading="eager" />
+          <img src={src} alt="Commercial sealant work by Simply Bespoke" loading="eager" />
         </div>
       ))}
     </div>
@@ -46,11 +47,13 @@ import * as imgs from '../../data/images';
         </ul>
       </div>
       <div class="btn-group">
-        <a href="/contact" class="btn btn--primary">Discuss Your Project</a>
-        <a href="/commercial" class="btn btn--outline">All Commercial Services</a>
+        <a href="/contact/" class="btn btn--primary">Discuss Your Project</a>
+        <a href="/commercial/" class="btn btn--outline">All Commercial Services</a>
       </div>
     </div>
   </section>
+
+  <AreaLinks service="Commercial Sealants" />
 
   <CTABanner
     title="Commercial Sealant Contractor — North East England"

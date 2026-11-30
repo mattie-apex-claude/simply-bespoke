@@ -1,0 +1,27 @@
+---
+interface Props {
+  service: string;
+}
+const { service } = Astro.props;
+const areas = [
+  { href: '/newcastle/', name: 'Newcastle' },
+  { href: '/sunderland/', name: 'Sunderland' },
+  { href: '/durham/', name: 'Durham' },
+  { href: '/gateshead/', name: 'Gateshead' },
+  { href: '/middlesbrough/', name: 'Middlesbrough' },
+  { href: '/darlington/', name: 'Darlington' },
+];
+---
+
+<section class="section" aria-labelledby="area-links-heading">
+  <div class="container">
+    <h2 id="area-links-heading">{service} Across the North East</h2>
+    <p>We cover homes and commercial sites throughout County Durham, Tyne and Wear, Teesside and Northumberland.</p>
+    <div class="area-links">
+      {areas.map((a) => (
+        <a href={a.href} class="location-service-item">{service} in {a.name}</a>
+      ))}
+      <a href="/areas-we-cover/" class="location-service-item">All areas we cover</a>
+    </div>
+  </div>
+</section>

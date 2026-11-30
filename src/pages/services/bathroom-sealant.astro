@@ -1,12 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
+import AreaLinks from '../../components/AreaLinks.astro';
 import * as imgs from '../../data/images';
 ---
 
 <Layout
-  title="Bathroom Sealant Services | Simply Bespoke, North East England"
-  description="Professional bathroom mastic and silicone sealant services across the North East. Bath sealing, shower tray sealant, silicone replacement and resealing. Free no-obligation quotes."
+  title="Bathroom Resealing & Silicone Sealant, North East | Simply Bespoke"
+  description="Old silicone removed and baths, showers, sinks and toilets resealed with mould resistant, colour matched sealant. Across the North East. Free quotes."
 >
   <section class="page-hero">
     <div class="container page-hero__content">
@@ -38,8 +39,8 @@ import * as imgs from '../../data/images';
             </ul>
           </div>
           <div class="btn-group">
-            <a href="/contact" class="btn btn--primary">Request a Free Quote</a>
-            <a href="/domestic" class="btn btn--outline">All Domestic Services</a>
+            <a href="/contact/" class="btn btn--primary">Request a Free Quote</a>
+            <a href="/domestic/" class="btn btn--outline">All Domestic Services</a>
           </div>
         </div>
       </div>
@@ -59,6 +60,8 @@ import * as imgs from '../../data/images';
       </div>
     </div>
   </section>
+
+  <AreaLinks service="Bathroom Sealant" />
 
   <CTABanner />
 </Layout>

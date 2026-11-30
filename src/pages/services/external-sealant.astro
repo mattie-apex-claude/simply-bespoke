@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
+import AreaLinks from '../../components/AreaLinks.astro';
 import * as imgs from '../../data/images';
 ---
 
@@ -11,7 +12,7 @@ import * as imgs from '../../data/images';
   <!-- Full-width image header -->
   <section class="external-hero" aria-labelledby="external-h1">
     <div class="external-hero__bg" aria-hidden="true">
-      <img src={imgs.external[0]} alt="" loading="eager" />
+      <img src={imgs.external[0]} alt="External mastic sealant work by Simply Bespoke" loading="eager" />
     </div>
     <div class="external-hero__overlay" aria-hidden="true"></div>
     <div class="container external-hero__content">
@@ -40,8 +41,8 @@ import * as imgs from '../../data/images';
         </ul>
       </div>
       <div class="btn-group">
-        <a href="/contact" class="btn btn--primary">Request a Free Quote</a>
-        <a href="/domestic" class="btn btn--outline">All Domestic Services</a>
+        <a href="/contact/" class="btn btn--primary">Request a Free Quote</a>
+        <a href="/domestic/" class="btn btn--outline">All Domestic Services</a>
       </div>
     </div>
   </section>
@@ -67,6 +68,8 @@ import * as imgs from '../../data/images';
       </div>
     </div>
   </section>
+
+  <AreaLinks service="External Sealant" />
 
   <CTABanner />
 </Layout>

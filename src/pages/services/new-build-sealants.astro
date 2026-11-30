@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
+import AreaLinks from '../../components/AreaLinks.astro';
 import * as imgs from '../../data/images';
 ---
 
@@ -42,8 +43,8 @@ import * as imgs from '../../data/images';
             <p>We are experienced in working alongside other trades on busy new build sites and understand the importance of clear communication, reliability and delivering work that meets handover requirements.</p>
           </div>
           <div class="btn-group">
-            <a href="/contact" class="btn btn--primary">Discuss Your Project</a>
-            <a href="/commercial" class="btn btn--outline">All Commercial Services</a>
+            <a href="/contact/" class="btn btn--primary">Discuss Your Project</a>
+            <a href="/commercial/" class="btn btn--outline">All Commercial Services</a>
           </div>
         </div>
       </div>
@@ -63,6 +64,8 @@ import * as imgs from '../../data/images';
       </div>
     </div>
   </section>
+
+  <AreaLinks service="New Build Sealants" />
 
   <CTABanner
     title="Looking for a Reliable New Build Sealant Contractor?"

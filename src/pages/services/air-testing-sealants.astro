@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
+import AreaLinks from '../../components/AreaLinks.astro';
 import * as imgs from '../../data/images';
 ---
 
@@ -38,8 +39,8 @@ import * as imgs from '../../data/images';
             <p>We are experienced in working alongside air testing professionals to address identified leakage paths quickly and effectively. If your building has failed a pressure test or you want to improve your result ahead of testing, Simply Bespoke can assist.</p>
           </div>
           <div class="btn-group">
-            <a href="/contact" class="btn btn--primary">Discuss Your Requirements</a>
-            <a href="/commercial" class="btn btn--outline">All Commercial Services</a>
+            <a href="/contact/" class="btn btn--primary">Discuss Your Requirements</a>
+            <a href="/commercial/" class="btn btn--outline">All Commercial Services</a>
           </div>
         </div>
         <div class="air-aside">
@@ -47,12 +48,14 @@ import * as imgs from '../../data/images';
           <div class="air-note">
             <h4>New Build Projects</h4>
             <p>We work with housebuilders, developers and main contractors on new build projects across the North East, providing sealant packages that support air test compliance.</p>
-            <a href="/services/new-build-sealants" class="service-tile__link">New build sealant packages →</a>
+            <a href="/services/new-build-sealants/" class="service-tile__link">New build sealant packages →</a>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <AreaLinks service="Air Testing Sealants" />
 
   <CTABanner
     title="Air Testing Sealant — North East England"

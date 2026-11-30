@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
+import AreaLinks from '../../components/AreaLinks.astro';
 import * as imgs from '../../data/images';
 ---
 
@@ -45,8 +46,8 @@ import * as imgs from '../../data/images';
             </ul>
           </div>
           <div class="btn-group">
-            <a href="/contact" class="btn btn--primary">Request a Free Quote</a>
-            <a href="/domestic" class="btn btn--outline">All Domestic Services</a>
+            <a href="/contact/" class="btn btn--primary">Request a Free Quote</a>
+            <a href="/domestic/" class="btn btn--outline">All Domestic Services</a>
           </div>
         </div>
       </div>
@@ -74,6 +75,8 @@ import * as imgs from '../../data/images';
       </div>
     </div>
   </section>
+
+  <AreaLinks service="Internal Sealant" />
 
   <CTABanner />
 </Layout>

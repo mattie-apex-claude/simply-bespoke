@@ -1,17 +1,18 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
+import AreaLinks from '../../components/AreaLinks.astro';
 import * as imgs from '../../data/images';
 ---
 
 <Layout
-  title="Kitchen Sealant Services | Simply Bespoke, North East England"
-  description="Professional kitchen mastic and silicone sealant services across the North East. Worktop sealing, splashback sealant, sink surround and upstand sealing. Free no-obligation quotes."
+  title="Kitchen Worktop & Sink Resealing, North East | Simply Bespoke"
+  description="Kitchen worktop, upstand, splashback and sink sealing with clean, colour matched silicone. Domestic kitchens across the North East. Free quotes."
 >
   <!-- Full-width image header -->
   <section class="kitchen-header" aria-label="Kitchen sealant services">
     <div class="kitchen-header__bg" aria-hidden="true">
-      <img src={imgs.kitchen[2]} alt="" loading="eager" />
+      <img src={imgs.kitchen[2]} alt="Kitchen worktop sealant by Simply Bespoke" loading="eager" />
     </div>
     <div class="kitchen-header__overlay" aria-hidden="true"></div>
     <div class="container kitchen-header__content">
@@ -52,11 +53,13 @@ import * as imgs from '../../data/images';
   <section class="section">
     <div class="container">
       <div class="btn-group">
-        <a href="/contact" class="btn btn--primary">Request a Free Quote</a>
-        <a href="/domestic" class="btn btn--outline">All Domestic Services</a>
+        <a href="/contact/" class="btn btn--primary">Request a Free Quote</a>
+        <a href="/domestic/" class="btn btn--outline">All Domestic Services</a>
       </div>
     </div>
   </section>
+
+  <AreaLinks service="Kitchen Sealant" />
 
   <CTABanner />
 </Layout>

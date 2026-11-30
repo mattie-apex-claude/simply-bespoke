@@ -7,15 +7,17 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  noindex?: boolean;
 }
 
 const {
   title = 'Simply Bespoke Ltd | Mastic & Sealant Specialists — North East England',
   description = 'Professional mastic, silicone and sealant specialists serving domestic and commercial clients across the North East of England. Expert sealant application for bathrooms, kitchens, windows, doors and commercial projects. Free quotes.',
   ogImage = '/images/logo/Logo.jpg',
+  noindex = false,
 } = Astro.props;
 
-const siteUrl  = 'https://www.simplybespoke.co.uk';
+const siteUrl  = 'https://www.simplybespokeltd.co.uk';
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 
 const jsonLd = JSON.stringify({
@@ -25,8 +27,13 @@ const jsonLd = JSON.stringify({
   description: 'Professional mastic, silicone and sealant specialists serving the North East of England.',
   url: siteUrl,
   telephone: '+447553579237',
-  email: 'info@simplybespoke.co.uk',
-  areaServed: { '@type': 'AdministrativeArea', name: 'North East England' },
+  email: 'info@simplybespokeltd.co.uk',
+  image: `${siteUrl}/images/logo/Logo.jpg`,
+  logo: `${siteUrl}/images/logo/Logo.jpg`,
+  areaServed: [
+    ...['Newcastle upon Tyne', 'Sunderland', 'Durham', 'Gateshead', 'Middlesbrough', 'Darlington'].map((name) => ({ '@type': 'City', name })),
+    ...['County Durham', 'Tyne and Wear', 'Teesside', 'Northumberland'].map((name) => ({ '@type': 'AdministrativeArea', name })),
+  ],
   priceRange: '££',
   sameAs: [
     'https://www.facebook.com/simplybespokeltd/',
@@ -46,7 +53,7 @@ const jsonLd = JSON.stringify({
     <!-- Primary SEO -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={canonical} />
 
     <!-- Open Graph -->

@@ -1,12 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
+import AreaLinks from '../../components/AreaLinks.astro';
 import * as imgs from '../../data/images';
 ---
 
 <Layout
-  title="Floors & Skirting Sealant | Simply Bespoke, North East England"
-  description="Professional floor perimeter and skirting board sealant services across the North East. Clean, precise mastic application for internal finishing. Free no-obligation quotes."
+  title="LVT & Skirting Sealing for New Builds, North East | Simply Bespoke"
+  description="Floor to skirting sealing for LVT, Karndean and laminate, colour matched and finished neatly. New build snagging across the North East. Free quotes."
 >
   <section class="page-hero">
     <div class="container page-hero__content">
@@ -38,8 +39,8 @@ import * as imgs from '../../data/images';
             <p>Flexible sealant in floor perimeter joints allows the natural expansion and contraction of flooring and skirting materials, maintaining a clean appearance and preventing gaps from reappearing over time.</p>
           </div>
           <div class="btn-group">
-            <a href="/contact" class="btn btn--primary">Request a Free Quote</a>
-            <a href="/domestic" class="btn btn--outline">All Domestic Services</a>
+            <a href="/contact/" class="btn btn--primary">Request a Free Quote</a>
+            <a href="/domestic/" class="btn btn--outline">All Domestic Services</a>
           </div>
         </div>
         <div class="floors-images">
@@ -51,6 +52,8 @@ import * as imgs from '../../data/images';
       </div>
     </div>
   </section>
+
+  <AreaLinks service="Floor & Skirting Sealing" />
 
   <CTABanner />
 </Layout>

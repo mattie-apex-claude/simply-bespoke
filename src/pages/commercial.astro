@@ -5,11 +5,11 @@ import LogoStrip from '../components/LogoStrip.astro';
 import * as imgs from '../data/images';
 
 const services = [
-  { href: '/services/new-build-sealants',            title: 'New Build Sealants',             desc: 'Full sealant packages for new residential and commercial developments — internal and external application to specification.' },
-  { href: '/services/expansion-movement-joints',     title: 'Expansion & Movement Joints',    desc: 'Professional expansion joint and movement joint sealing for buildings of all types, ensuring long-term performance.' },
-  { href: '/services/fire-rated-sealants',           title: 'Fire-Rated Sealants',            desc: 'Specialist fire-rated sealant application to joints, penetrations and service passages, correctly installed to specification.' },
-  { href: '/services/industrial-commercial-sealants',title: 'Industrial & Commercial Sealants',desc: 'Sealant and mastic application for retail, office, industrial and mixed-use developments across the North East.' },
-  { href: '/services/air-testing-sealants',          title: 'Air Testing Sealants',           desc: 'Targeted sealant application to improve building envelope airtightness ahead of pressure testing.' },
+  { href: '/services/new-build-sealants/',            title: 'New Build Sealants',             desc: 'Full sealant packages for new residential and commercial developments — internal and external application to specification.' },
+  { href: '/services/expansion-movement-joints/',     title: 'Expansion & Movement Joints',    desc: 'Professional expansion joint and movement joint sealing for buildings of all types, ensuring long-term performance.' },
+  { href: '/services/fire-rated-sealants/',           title: 'Fire-Rated Sealants',            desc: 'Specialist fire-rated sealant application to joints, penetrations and service passages, correctly installed to specification.' },
+  { href: '/services/industrial-commercial-sealants/',title: 'Industrial & Commercial Sealants',desc: 'Sealant and mastic application for retail, office, industrial and mixed-use developments across the North East.' },
+  { href: '/services/air-testing-sealants/',          title: 'Air Testing Sealants',           desc: 'Targeted sealant application to improve building envelope airtightness ahead of pressure testing.' },
 ];
 ---
 
@@ -20,7 +20,7 @@ const services = [
   <!-- Commercial hero — full-width image with navy overlay -->
   <section class="commercial-hero" aria-label="Commercial sealant services">
     <div class="commercial-hero__bg" aria-hidden="true">
-      <img src={imgs.external[4]} alt="" loading="eager" />
+      <img src={imgs.external[4]} alt="Commercial external sealant application by Simply Bespoke" loading="eager" />
     </div>
     <div class="commercial-hero__overlay" aria-hidden="true"></div>
     <div class="container">
@@ -29,7 +29,7 @@ const services = [
         <h1>Commercial Mastic &amp; Sealant Services</h1>
         <p>Supporting contractors, developers and businesses with professional sealant application across projects of every scale in the North East.</p>
         <div class="btn-group">
-          <a href="/contact" class="btn btn--primary">Request a Quote</a>
+          <a href="/contact/" class="btn btn--primary">Request a Quote</a>
         </div>
       </div>
     </div>
@@ -80,7 +80,7 @@ const services = [
   <section class="commercial-image-band" aria-hidden="true">
     {[imgs.external[0], imgs.external[1], imgs.external[2], imgs.external[3], imgs.external[4], imgs.external[5], imgs.internal[0], imgs.internal[1]].map(src => (
       <div class="commercial-image-band__item">
-        <img src={src} alt="" loading="lazy" />
+        <img src={src} alt="Commercial sealant project in the North East" loading="lazy" />
       </div>
     ))}
   </section>
