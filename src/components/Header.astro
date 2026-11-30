@@ -1,32 +1,36 @@
 ---
 const path = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
+const isActive = (href: string) => {
+  const h = trim(href);
+  const p = trim(path);
+  return h === '/' ? p === '/' : p === h || p.startsWith(h + '/');
+};
 
 const domesticServices = [
-  { href: '/services/bathroom-sealant',          label: 'Bathroom Sealant' },
-  { href: '/services/kitchen-sealant',           label: 'Kitchen Sealant' },
-  { href: '/services/window-door-sealing',       label: 'Window & Door Sealing' },
-  { href: '/services/internal-sealant',          label: 'Internal Sealant' },
-  { href: '/services/external-sealant',          label: 'External Sealant' },
-  { href: '/services/floors-skirting',           label: 'Floors & Skirting' },
-  { href: '/services/brickwork-expansion-joints',label: 'Brickwork & Expansion Joints' },
+  { href: '/services/bathroom-sealant/',          label: 'Bathroom Sealant' },
+  { href: '/services/kitchen-sealant/',           label: 'Kitchen Sealant' },
+  { href: '/services/window-door-sealing/',       label: 'Window & Door Sealing' },
+  { href: '/services/internal-sealant/',          label: 'Internal Sealant' },
+  { href: '/services/external-sealant/',          label: 'External Sealant' },
+  { href: '/services/floors-skirting/',           label: 'Floors & Skirting' },
+  { href: '/services/brickwork-expansion-joints/',label: 'Brickwork & Expansion Joints' },
 ];
 
 const commercialServices = [
-  { href: '/services/new-build-sealants',            label: 'New Build Sealants' },
-  { href: '/services/expansion-movement-joints',     label: 'Expansion & Movement Joints' },
-  { href: '/services/fire-rated-sealants',           label: 'Fire-Rated Sealants' },
-  { href: '/services/industrial-commercial-sealants',label: 'Industrial & Commercial Sealants' },
-  { href: '/services/air-testing-sealants',          label: 'Air Testing Sealants' },
+  { href: '/services/new-build-sealants/',            label: 'New Build Sealants' },
+  { href: '/services/expansion-movement-joints/',     label: 'Expansion & Movement Joints' },
+  { href: '/services/fire-rated-sealants/',           label: 'Fire-Rated Sealants' },
+  { href: '/services/industrial-commercial-sealants/',label: 'Industrial & Commercial Sealants' },
+  { href: '/services/air-testing-sealants/',          label: 'Air Testing Sealants' },
 ];
 
 const topLinks = [
   { href: '/',               label: 'Home' },
-  { href: '/areas-we-cover', label: 'Areas We Cover' },
-  { href: '/projects',       label: 'Projects' },
-  { href: '/about',          label: 'About' },
-  { href: '/contact',        label: 'Contact' },
+  { href: '/areas-we-cover/', label: 'Areas We Cover' },
+  { href: '/projects/',       label: 'Projects' },
+  { href: '/about/',          label: 'About' },
+  { href: '/contact/',        label: 'Contact' },
 ];
 ---
 
@@ -44,14 +48,14 @@ const topLinks = [
 
         <!-- Domestic dropdown -->
         <li class="site-nav__item--dropdown">
-          <a href="/domestic" class={`site-nav__link site-nav__link--parent${isActive('/domestic') || domesticServices.some(s => isActive(s.href)) ? ' is-active' : ''}`}>
+          <a href="/domestic/" class={`site-nav__link site-nav__link--parent${isActive('/domestic') || domesticServices.some(s => isActive(s.href)) ? ' is-active' : ''}`}>
             Domestic
             <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true" class="site-nav__chevron">
               <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
           <div class="site-nav__dropdown" role="region" aria-label="Domestic services">
-            <a href="/domestic" class="site-nav__dropdown-header">All Domestic Services →</a>
+            <a href="/domestic/" class="site-nav__dropdown-header">All Domestic Services →</a>
             <div class="site-nav__dropdown-items">
               {domesticServices.map(s => (
                 <a href={s.href} class={`site-nav__dropdown-link${isActive(s.href) ? ' is-active' : ''}`}>{s.label}</a>
@@ -62,14 +66,14 @@ const topLinks = [
 
         <!-- Commercial dropdown -->
         <li class="site-nav__item--dropdown">
-          <a href="/commercial" class={`site-nav__link site-nav__link--parent${isActive('/commercial') || commercialServices.some(s => isActive(s.href)) ? ' is-active' : ''}`}>
+          <a href="/commercial/" class={`site-nav__link site-nav__link--parent${isActive('/commercial') || commercialServices.some(s => isActive(s.href)) ? ' is-active' : ''}`}>
             Commercial
             <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true" class="site-nav__chevron">
               <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
           <div class="site-nav__dropdown" role="region" aria-label="Commercial services">
-            <a href="/commercial" class="site-nav__dropdown-header">All Commercial Services →</a>
+            <a href="/commercial/" class="site-nav__dropdown-header">All Commercial Services →</a>
             <div class="site-nav__dropdown-items">
               {commercialServices.map(s => (
                 <a href={s.href} class={`site-nav__dropdown-link${isActive(s.href) ? ' is-active' : ''}`}>{s.label}</a>
@@ -92,7 +96,7 @@ const topLinks = [
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         07553 579237
       </a>
-      <a href="/contact" class="btn btn--primary site-header__cta">Request a Quote</a>
+      <a href="/contact/" class="btn btn--primary site-header__cta">Request a Quote</a>
     </div>
 
     <button
@@ -124,7 +128,7 @@ const topLinks = [
           </svg>
         </button>
         <div class="mobile-nav__sub" id="mob-domestic" hidden>
-          <a href="/domestic" class="mobile-nav__sub-link mobile-nav__sub-link--all">All Domestic Services</a>
+          <a href="/domestic/" class="mobile-nav__sub-link mobile-nav__sub-link--all">All Domestic Services</a>
           {domesticServices.map(s => <a href={s.href} class="mobile-nav__sub-link">{s.label}</a>)}
         </div>
       </li>
@@ -137,7 +141,7 @@ const topLinks = [
           </svg>
         </button>
         <div class="mobile-nav__sub" id="mob-commercial" hidden>
-          <a href="/commercial" class="mobile-nav__sub-link mobile-nav__sub-link--all">All Commercial Services</a>
+          <a href="/commercial/" class="mobile-nav__sub-link mobile-nav__sub-link--all">All Commercial Services</a>
           {commercialServices.map(s => <a href={s.href} class="mobile-nav__sub-link">{s.label}</a>)}
         </div>
       </li>
@@ -147,7 +151,7 @@ const topLinks = [
       ))}
 
       <li class="mobile-nav__cta">
-        <a href="/contact" class="btn btn--primary">Request a Quote</a>
+        <a href="/contact/" class="btn btn--primary">Request a Quote</a>
       </li>
     </ul>
   </nav>
