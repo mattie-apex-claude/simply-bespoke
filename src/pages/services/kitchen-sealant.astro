@@ -2,6 +2,17 @@
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
 import AreaLinks from '../../components/AreaLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import ServiceReviews from '../../components/ServiceReviews.astro';
+import ServiceSchema from '../../components/ServiceSchema.astro';
+
+const faqs = [
+  { q: 'Why is the sealant around my worktop going black or cracking?', a: 'Kitchen sealant is exposed to water, heat and cleaning products every day. Over time it discolours, grows mould or pulls away from the wall, letting water reach the worktop edge and the wall behind.' },
+  { q: 'Can water damage my worktop if the seal fails?', a: 'Yes. Laminate and wood worktops can swell if water gets into the edges along the back wall or around the sink. Resealing early avoids a much bigger repair.' },
+  { q: 'Can you match the sealant to my worktop or splashback?', a: 'Yes. We colour match the sealant to your worktop, upstand or tiles so the joint looks clean.' },
+  { q: 'Do you seal around sinks and hobs?', a: 'Yes. We seal sink surrounds, undermount sinks, hob surrounds and appliance edges as well as worktop to wall joints.' },
+  { q: 'How long before I can use the kitchen?', a: 'You can use the kitchen as normal, but keep water and cleaning off the new sealant until it has cured. We will tell you how long for the product used.' },
+];
 import * as imgs from '../../data/images';
 ---
 
@@ -17,7 +28,7 @@ import * as imgs from '../../data/images';
     <div class="kitchen-header__overlay" aria-hidden="true"></div>
     <div class="container kitchen-header__content">
       <span class="eyebrow eyebrow--white">Domestic Service</span>
-      <h1>Kitchen Sealant Services</h1>
+      <h1>Kitchen Worktop &amp; Sink Resealing</h1>
       <p>Watertight, hygienic and professionally finished mastic and silicone application for kitchens across the North East.</p>
     </div>
   </section>
@@ -36,7 +47,9 @@ import * as imgs from '../../data/images';
           <li>Hob surround and appliance sealing</li>
           <li>Old mastic removal and resealing</li>
           <li>Anti-mould silicone application</li>
+          <li>Colour matched sealant to suit worktops and tiles</li>
         </ul>
+        <p>We cut out the old mastic, clean and prepare the joint, then apply fresh, colour matched sealant in one neat line, so your kitchen looks finished and the worktop edges stay protected from water.</p>
       </div>
     </div>
   </section>
@@ -59,7 +72,16 @@ import * as imgs from '../../data/images';
     </div>
   </section>
 
-  <AreaLinks service="Kitchen Sealant" />
+  <ServiceReviews
+    heading="What Customers Say"
+    names={['Elizabeth Anne Armitage', 'Chris Welch', 'Andrew Alexander']}
+  />
+
+  <FaqSection heading="Kitchen Resealing FAQs" items={faqs} />
+
+  <AreaLinks service="Kitchen Resealing" />
+
+  <ServiceSchema name="Kitchen Worktop and Sink Resealing" description="Removal of old mastic and resealing of kitchen worktops, upstands, splashbacks and sinks with colour matched sealant across the North East of England." />
 
   <CTABanner />
 </Layout>

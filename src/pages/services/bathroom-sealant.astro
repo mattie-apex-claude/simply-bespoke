@@ -2,6 +2,18 @@
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
 import AreaLinks from '../../components/AreaLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import ServiceReviews from '../../components/ServiceReviews.astro';
+import ServiceSchema from '../../components/ServiceSchema.astro';
+
+const faqs = [
+  { q: 'How do I know my bathroom needs resealing?', a: 'Black mould that will not clean off, sealant that is cracked, shrinking or peeling away, or water marks below the bath or shower are all signs. Once water gets behind the sealant it can damage walls, floors and ceilings below.' },
+  { q: 'Do you remove the old silicone first?', a: 'Yes. Old sealant is fully cut out and the joint is cleaned before new silicone goes on. Sealing over old silicone does not bond properly and fails quickly.' },
+  { q: 'Can you match the colour to my tiles or grout?', a: 'Yes. We match the silicone to your grout, tiles or sanitaryware so the finish looks clean and intentional.' },
+  { q: 'Do you use mould resistant silicone?', a: 'Yes. We use sanitary grade, mould resistant silicone made for baths, showers and wet rooms.' },
+  { q: 'How long before I can use the bath or shower?', a: 'Silicone needs time to cure before it gets wet. We will tell you exactly how long to leave it for the product used on your job, usually around 24 hours.' },
+  { q: 'Do you seal new bathrooms for fitters and builders?', a: 'Yes. We seal new bathrooms and en suites for homeowners, bathroom fitters and developers across the North East.' },
+];
 import * as imgs from '../../data/images';
 ---
 
@@ -12,8 +24,8 @@ import * as imgs from '../../data/images';
   <section class="page-hero">
     <div class="container page-hero__content">
       <span class="eyebrow eyebrow--white">Domestic Service</span>
-      <h1>Bathroom Sealant Services</h1>
-      <p>Expert bath, shower and bathroom silicone application and resealing across the North East of England.</p>
+      <h1>Bathroom Resealing &amp; Silicone Sealant</h1>
+      <p>Old, mouldy silicone cut out and baths, showers, sinks and toilets resealed with colour matched, mould resistant sealant across the North East.</p>
     </div>
   </section>
 
@@ -27,7 +39,8 @@ import * as imgs from '../../data/images';
           <span class="eyebrow">Bathroom Sealant Specialists</span>
           <h2>Professional Bathroom Sealing Across the North East</h2>
           <div class="prose">
-            <p>Deteriorating bathroom sealant allows water behind tiles, shower trays and baths — causing damp, mould and damage over time. Simply Bespoke provides professional bathroom sealant services across the North East using quality, durable products.</p>
+            <p>Deteriorating bathroom sealant allows water behind tiles, shower trays and baths, causing damp, mould and damage over time. Simply Bespoke provides professional bathroom sealant services across the North East using quality, durable products.</p>
+            <p>Every job starts with cutting out the old sealant and cleaning the joint, because new silicone will not bond to old. We then colour match the new sealant to your grout, tiles or sanitaryware and run one clean, even line around the bath, shower tray, basin and toilet.</p>
             <h3>What We Do</h3>
             <ul>
               <li>Bath silicone sealing and resealing</li>
@@ -36,6 +49,9 @@ import * as imgs from '../../data/images';
               <li>Mould-resistant silicone application</li>
               <li>Old sealant removal and replacement</li>
               <li>Wet room perimeter sealing</li>
+              <li>Basin, toilet and vanity unit sealing</li>
+              <li>Colour matched silicone to suit grout and tiles</li>
+              <li>New bathroom and en suite sealing for fitters</li>
             </ul>
           </div>
           <div class="btn-group">
@@ -61,7 +77,16 @@ import * as imgs from '../../data/images';
     </div>
   </section>
 
-  <AreaLinks service="Bathroom Sealant" />
+  <ServiceReviews
+    heading="What Customers Say About Our Bathroom Sealing"
+    names={['Michael Gregson', 'Carl Boynton', 'Teagan Welsh', 'Bill Roberts', 'Lana G', 'Jack Nesbitt']}
+  />
+
+  <FaqSection heading="Bathroom Resealing FAQs" items={faqs} />
+
+  <AreaLinks service="Bathroom Resealing" />
+
+  <ServiceSchema name="Bathroom Resealing and Silicone Sealant" description="Removal of old silicone and resealing of baths, showers, sinks and toilets with colour matched, mould resistant sealant across the North East of England." />
 
   <CTABanner />
 </Layout>

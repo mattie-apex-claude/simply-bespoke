@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
 import AreaLinks from '../../components/AreaLinks.astro';
+import ServiceSchema from '../../components/ServiceSchema.astro';
+import ServiceReviews from '../../components/ServiceReviews.astro';
 import * as imgs from '../../data/images';
 ---
 
@@ -66,7 +68,11 @@ import * as imgs from '../../data/images';
     </div>
   </section>
 
+  <ServiceReviews heading="What Customers Say About Our Window Sealing" names={['Thomas Burke', 'Jacqueline Glover']} />
+
   <AreaLinks service="Window & Door Sealing" />
+
+  <ServiceSchema name="Window and Door Sealing" description="Old mastic cut out and window and door frames resealed inside and out for a draught free, watertight finish. Across the North East. Free quotes." />
 
   <CTABanner />
 </Layout>

@@ -1,0 +1,32 @@
+---
+interface Props {
+  name: string;
+  description: string;
+}
+const { name, description } = Astro.props;
+const site = 'https://www.simplybespokeltd.co.uk';
+const url = new URL(Astro.url.pathname, site).href;
+const jsonLd = JSON.stringify([
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    description,
+    url,
+    serviceType: name,
+    provider: { '@type': 'LocalBusiness', name: 'Simply Bespoke Ltd', url: site, telephone: '+447553579237' },
+    areaServed: ['Newcastle upon Tyne', 'Sunderland', 'Durham', 'Gateshead', 'Middlesbrough', 'Darlington', 'County Durham', 'Tyne and Wear', 'Teesside', 'Northumberland'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${site}/services/` },
+      { '@type': 'ListItem', position: 3, name, item: url },
+    ],
+  },
+]);
+---
+
+<script type="application/ld+json" set:html={jsonLd} />

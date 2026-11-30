@@ -1,0 +1,28 @@
+---
+import { reviews, overallRating, totalReviews } from '../data/reviews';
+
+interface Props {
+  heading: string;
+  names: string[];
+}
+const { heading, names } = Astro.props;
+const picked = names
+  .map((n) => reviews.find((r) => r.name === n))
+  .filter((r): r is (typeof reviews)[number] => Boolean(r));
+---
+
+<section class="section" aria-labelledby="service-reviews-heading">
+  <div class="container">
+    <h2 id="service-reviews-heading">{heading}</h2>
+    <p>Rated {overallRating} out of 5 from {totalReviews} Google reviews.</p>
+    <div class="service-reviews">
+      {picked.map((r) => (
+        <figure class="service-review">
+          <blockquote>{r.text.split(/\n+/).map((p) => <p>{p}</p>)}</blockquote>
+          <figcaption>{r.name}, Google review</figcaption>
+        </figure>
+      ))}
+    </div>
+    <a href="/reviews/" class="btn btn--outline mt-2">Read All Reviews</a>
+  </div>
+</section>

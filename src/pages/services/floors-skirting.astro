@@ -2,6 +2,18 @@
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
 import AreaLinks from '../../components/AreaLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import ServiceReviews from '../../components/ServiceReviews.astro';
+import ServiceSchema from '../../components/ServiceSchema.astro';
+
+const faqs = [
+  { q: 'Why seal between LVT and skirting boards?', a: 'LVT, Karndean and laminate are laid with a small expansion gap at the edges. A neat bead of flexible sealant hides that gap, stops dirt and spills getting under the floor edge and makes the room look finished.' },
+  { q: 'Can you match the sealant to my floor or skirting?', a: 'Yes. We colour match the sealant to your skirting, floor or grout so the joint blends in rather than standing out.' },
+  { q: 'My new build skirting was never sealed, or the builder left it messy. Can you fix it?', a: 'Yes, this is one of our most common jobs. We remove any untidy or failing sealant left by the builder and reseal every joint cleanly.' },
+  { q: 'Do you seal laminate and engineered wood as well as LVT?', a: 'Yes. We seal floor to skirting joints on LVT, Karndean, laminate, engineered wood and tiled floors.' },
+  { q: 'Can I walk on the floor straight away?', a: 'You can usually walk on the floor as normal. The sealant itself needs time to cure, so avoid touching or cleaning the joints until we tell you they are ready.' },
+  { q: 'How much does it cost?', a: 'It depends on the number of rooms and the length of joints. Send us a few details through the quote form and we will give you a free, no obligation price.' },
+];
 import * as imgs from '../../data/images';
 ---
 
@@ -12,8 +24,8 @@ import * as imgs from '../../data/images';
   <section class="page-hero">
     <div class="container page-hero__content">
       <span class="eyebrow eyebrow--white">Domestic Service</span>
-      <h1>Floors &amp; Skirting Sealant</h1>
-      <p>Clean, precise floor perimeter and skirting sealant application for a professional internal finish across the North East.</p>
+      <h1>LVT &amp; Skirting Sealing</h1>
+      <p>Floor to skirting sealing for LVT, Karndean, laminate and wood floors, colour matched and finished cleanly. A favourite with new build owners across the North East.</p>
     </div>
   </section>
 
@@ -21,22 +33,22 @@ import * as imgs from '../../data/images';
     <div class="container">
       <div class="floors-layout">
         <div class="floors-content">
-          <span class="eyebrow">Internal Sealant Finishing</span>
-          <h2>Floor Perimeter &amp; Skirting Sealant</h2>
+          <span class="eyebrow">New Builds &amp; New Floors</span>
+          <h2>Floor to Skirting Sealing That Finishes the Room</h2>
           <div class="prose">
-            <p>The joint between flooring and skirting boards, or between hard flooring and walls, is a common area where gaps develop over time. These small gaps can allow draughts, moisture and pests to enter — and they can significantly affect the appearance of an otherwise well-finished room.</p>
-            <p>Simply Bespoke provides professional floor perimeter and skirting sealant services across the North East of England, using flexible, durable sealant products that allow for natural movement without cracking or pulling away.</p>
-            <h3>Floor &amp; Skirting Sealant Services</h3>
+            <p>New LVT, Karndean or laminate floors are fitted with a small gap around the edges so the floor can move. Left open, that gap collects dirt and spills and makes a new floor look unfinished. Many new build homes are handed over with the skirting unsealed, or with sealant that is patchy and the wrong colour.</p>
+            <p>Simply Bespoke seals the joint between floor and skirting with a flexible, colour matched sealant, so the floor can still move while the edge stays neat and clean. We remove any old or untidy sealant first, then run one tidy line around every room.</p>
+            <h3>What We Seal</h3>
             <ul>
-              <li>Floor-to-skirting board sealant joints</li>
-              <li>Floor perimeter sealing in bathrooms and kitchens</li>
-              <li>Hard floor edge and tile perimeter finishing</li>
-              <li>Laminate and engineered wood perimeter sealing</li>
-              <li>Movement joint sealing in floor finishes</li>
-              <li>Internal finishing mastic throughout the home</li>
-              <li>Removal of old sealant and reapplication</li>
+              <li>LVT and Karndean floor to skirting joints</li>
+              <li>Laminate and engineered wood perimeters</li>
+              <li>Tiled floor edges and thresholds</li>
+              <li>Floor perimeters in bathrooms and kitchens</li>
+              <li>Whole downstairs and whole house new build sealing</li>
+              <li>Removal and replacement of builder sealant</li>
             </ul>
-            <p>Flexible sealant in floor perimeter joints allows the natural expansion and contraction of flooring and skirting materials, maintaining a clean appearance and preventing gaps from reappearing over time.</p>
+            <h3>Why Customers Choose Us</h3>
+            <p>Colour matching is where most jobs are won or lost. We match the sealant to your skirting, floor or grout so the joint disappears, and we leave the house clean when we finish.</p>
           </div>
           <div class="btn-group">
             <a href="/contact/" class="btn btn--primary">Request a Free Quote</a>
@@ -53,7 +65,16 @@ import * as imgs from '../../data/images';
     </div>
   </section>
 
-  <AreaLinks service="Floor & Skirting Sealing" />
+  <ServiceReviews
+    heading="What Customers Say About Our Floor Sealing"
+    names={['Alexandra Hall', 'Jayne Welford', 'Calum Little', 'Tim Jayes', 'Richard Stott', 'Natalie Miller']}
+  />
+
+  <FaqSection heading="LVT & Skirting Sealing FAQs" items={faqs} />
+
+  <AreaLinks service="LVT & Skirting Sealing" />
+
+  <ServiceSchema name="LVT and Skirting Sealing" description="Colour matched floor to skirting sealing for LVT, Karndean, laminate and wood floors, including new build homes, across the North East of England." />
 
   <CTABanner />
 </Layout>
