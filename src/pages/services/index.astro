@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
+import AreaLinks from '../../components/AreaLinks.astro';
 
 const domesticServices = [
   { href: '/services/bathroom-sealant/',          title: 'Bathroom Sealant',             category: 'Domestic' },
@@ -75,6 +76,8 @@ const commercialServices = [
       </div>
     </div>
   </section>
+
+  <AreaLinks service="Mastic & Sealant Services" />
 
   <CTABanner />
 </Layout>

@@ -839,3 +839,7 @@ p + p { margin-top: 1rem; }
   border-color: rgba(255,255,255,.5);
   background: rgba(255,255,255,.08);
 }
+/* Location service links and area links */
+a.location-service-item { display: block; color: inherit; text-decoration: none; transition: border-color .2s, color .2s; }
+a.location-service-item:hover, a.location-service-item:focus-visible { border-color: var(--color-blue); color: var(--color-blue); }
+.area-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }

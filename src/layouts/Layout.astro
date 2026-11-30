@@ -28,7 +28,12 @@ const jsonLd = JSON.stringify({
   url: siteUrl,
   telephone: '+447553579237',
   email: 'info@simplybespokeltd.co.uk',
-  areaServed: { '@type': 'AdministrativeArea', name: 'North East England' },
+  image: `${siteUrl}/images/logo/Logo.jpg`,
+  logo: `${siteUrl}/images/logo/Logo.jpg`,
+  areaServed: [
+    ...['Newcastle upon Tyne', 'Sunderland', 'Durham', 'Gateshead', 'Middlesbrough', 'Darlington'].map((name) => ({ '@type': 'City', name })),
+    ...['County Durham', 'Tyne and Wear', 'Teesside', 'Northumberland'].map((name) => ({ '@type': 'AdministrativeArea', name })),
+  ],
   priceRange: '££',
   sameAs: [
     'https://www.facebook.com/simplybespokeltd/',
