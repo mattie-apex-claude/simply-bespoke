@@ -22,7 +22,8 @@ const canonical = new URL(Astro.url.pathname, siteUrl).href;
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+  '@id': `${siteUrl}/#business`,
   name: 'Simply Bespoke Ltd',
   description: 'Professional mastic, silicone and sealant specialists serving the North East of England.',
   url: siteUrl,
@@ -30,6 +31,7 @@ const jsonLd = JSON.stringify({
   email: 'info@simplybespokeltd.co.uk',
   image: `${siteUrl}/images/logo/Logo.jpg`,
   logo: `${siteUrl}/images/logo/Logo.jpg`,
+  address: { '@type': 'PostalAddress', addressRegion: 'North East England', addressCountry: 'GB' },
   areaServed: [
     ...['Newcastle upon Tyne', 'Sunderland', 'Durham', 'Gateshead', 'Middlesbrough', 'Darlington'].map((name) => ({ '@type': 'City', name })),
     ...['County Durham', 'Tyne and Wear', 'Teesside', 'Northumberland'].map((name) => ({ '@type': 'AdministrativeArea', name })),

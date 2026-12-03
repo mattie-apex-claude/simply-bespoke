@@ -14,7 +14,7 @@ const jsonLd = JSON.stringify([
     description,
     url,
     serviceType: name,
-    provider: { '@type': 'LocalBusiness', name: 'Simply Bespoke Ltd', url: site, telephone: '+447553579237' },
+    provider: { '@type': 'LocalBusiness', '@id': `${site}/#business`, name: 'Simply Bespoke Ltd', url: site, telephone: '+447553579237' },
     areaServed: ['Newcastle upon Tyne', 'Sunderland', 'Durham', 'Gateshead', 'Middlesbrough', 'Darlington', 'County Durham', 'Tyne and Wear', 'Teesside', 'Northumberland'],
   },
   {
