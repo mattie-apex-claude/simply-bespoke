@@ -102,6 +102,58 @@ const jsonLd = JSON.stringify({
       </svg>
       <span class="whatsapp-float__label">WhatsApp</span>
     </a>
+    <!-- Cookie choice for Google Analytics. Analytics only loads after Accept. -->
+    <div class="sb-cookie" id="sb-cookie" role="dialog" aria-label="Cookie choice" hidden>
+      <p>We use analytics cookies to see how people use this site, so we can improve it.</p>
+      <div class="sb-cookie__actions">
+        <button type="button" data-consent="no">Reject</button>
+        <button type="button" data-consent="yes" class="sb-cookie__yes">Accept</button>
+      </div>
+    </div>
+    <style is:global>
+      .sb-cookie { position: fixed; z-index: 1000; left: 16px; bottom: 16px; right: 16px; max-width: 400px; padding: 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-white); color: var(--color-text); box-shadow: 0 16px 40px rgba(20, 31, 56, .22); font-size: 14px; line-height: 1.5; }
+      .sb-cookie[hidden] { display: none; }
+      .sb-cookie p { margin: 0 0 12px; }
+      .sb-cookie__actions { display: flex; justify-content: flex-end; gap: 8px; }
+      .sb-cookie button { min-height: 44px; padding: 0 18px; border: 1px solid var(--color-navy); border-radius: 8px; background: transparent; color: var(--color-navy); font-weight: 700; cursor: pointer; }
+      .sb-cookie .sb-cookie__yes { background: var(--color-navy); color: #fff; }
+      @media (max-width: 640px) { .sb-cookie { bottom: 84px; } }
+    </style>
+    <script is:inline>
+      (function () {
+        var GA_ID = 'G-RE16YM3SG8', KEY = 'simplybespoke-cookie-consent';
+        var choice = null;
+        try { choice = localStorage.getItem(KEY); } catch (e) {}
+        function load() {
+          var s = document.createElement('script');
+          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('js', new Date()); gtag('config', GA_ID);
+          // Taps on call, WhatsApp and email links, shown as actions in the client's app.
+          document.addEventListener('click', function (event) {
+            var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+            if (!link) return;
+            var href = link.getAttribute('href') || '';
+            var name = /^tel:/i.test(href) ? 'phone_click' : /wa\.me|whatsapp/i.test(href) ? 'whatsapp_click' : /^mailto:/i.test(href) ? 'email_click' : '';
+            if (name) gtag('event', name, { link_url: href, page_path: location.pathname });
+          }, true);
+        }
+        if (choice === 'yes') { load(); return; }
+        if (choice === 'no') return;
+        var banner = document.getElementById('sb-cookie');
+        if (!banner) return;
+        banner.hidden = false;
+        banner.addEventListener('click', function (event) {
+          var value = event.target && event.target.getAttribute('data-consent');
+          if (!value) return;
+          try { localStorage.setItem(KEY, value); } catch (e) {}
+          banner.hidden = true;
+          if (value === 'yes') load();
+        });
+      })();
+    </script>
   </body>
 </html>
 

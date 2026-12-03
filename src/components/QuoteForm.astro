@@ -289,6 +289,8 @@
   function showSuccess() {
     if (form) form.hidden = true;
     if (successEl) { successEl.hidden = false; successEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'quote', page_path: location.pathname });
   }
 
   function showFormError(msg: string) {
