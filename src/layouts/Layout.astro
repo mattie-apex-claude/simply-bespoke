@@ -48,6 +48,23 @@ const jsonLd = JSON.stringify({
 <!doctype html>
 <html lang="en-GB">
   <head>
+    <script is:inline>
+      // Remembers where this visit came from (Google, Google Ads, Facebook...) so an enquiry can say so. Nothing leaves the page until a form is sent.
+      (function () {
+        try {
+          if (sessionStorage.getItem('apex-came-from')) return;
+          var url = new URL(location.href), host = '';
+          try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+          var from = 'direct';
+          if (url.searchParams.has('gclid') || url.searchParams.get('utm_medium') === 'cpc') from = 'google_ads';
+          else if (url.searchParams.has('fbclid') || /facebook|instagram/.test(host)) from = 'facebook';
+          else if (/(^|\.)google\./.test(host)) from = 'google';
+          else if (/bing|duckduckgo|yahoo|ecosia/.test(host)) from = 'other_search';
+          else if (host && host !== location.hostname) from = 'referral';
+          sessionStorage.setItem('apex-came-from', from);
+        } catch (e) {}
+      })();
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />

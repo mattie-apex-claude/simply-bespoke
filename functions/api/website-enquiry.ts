@@ -197,8 +197,9 @@ function sourcePage(form: FormData, referer: URL | undefined, requestUrl: URL): 
       throw new AdapterError(400, 'invalid_form')
     }
   }
-  if (referer) return referer.href
+  // The form's own page_source wins: it carries where the visit came from (came_from=google and so on).
   if (page) return page.href
+  if (referer) return referer.href
   throw new AdapterError(400, 'invalid_form')
 }
 

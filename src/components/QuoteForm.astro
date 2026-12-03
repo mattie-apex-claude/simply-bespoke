@@ -322,7 +322,8 @@
       if (!pending || pending.content !== content) pending = { id: crypto.randomUUID(), content };
       try { sessionStorage.setItem(PENDING_KEY, JSON.stringify(pending)); } catch { /* private browsing */ }
       fd.set('submission_id', pending.id);
-      fd.set('page_source', window.location.origin + window.location.pathname);
+      var cameFrom = ''; try { cameFrom = sessionStorage.getItem('apex-came-from') || ''; } catch (e) {}
+      fd.set('page_source', window.location.origin + window.location.pathname + (cameFrom ? '?came_from=' + cameFrom : ''));
       const body = new URLSearchParams();
       fd.forEach((value, key) => { if (typeof value === 'string') body.append(key, value.trim()); });
 
